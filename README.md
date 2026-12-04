@@ -108,13 +108,15 @@ in `play(...)` or `par { }` blocks, with easing, delays and staggering. The
 npm install -g mathreel       # WebAssembly build, Node 18 or newer; or run it once with `npx mathreel ...`
 ```
 
-The npm package wraps the WebAssembly build and needs no compiler. The native binary is
-built from source with stable Rust (developed with 1.99; the manifest declares 1.82 as the
-minimum, which the CI workflow checks; the crates are not on crates.io yet):
+The npm package wraps the WebAssembly build and needs no compiler. The native binary comes
+from crates.io and is built on your machine with stable Rust (developed with 1.99; the
+manifest declares 1.82 as the minimum, which the CI workflow checks):
 
 ```sh
-cargo install --git https://github.com/OuterSpacee/mathreel mathreel-cli    # binary `mathreel`
+cargo install mathreel-cli    # binary `mathreel`
 ```
+
+The library is the crate `mathreel`.
 
 ## Commands
 
