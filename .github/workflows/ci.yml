@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Test
+        run: cargo test
+      - name: Release build
+        run: cargo build --release
+      - name: Render every example
+        shell: bash
+        run: |
+          for f in examples/*.reel; do
+            ./target/release/mathreel lint "$f"
+            ./target/release/mathreel render "$f" -o "out-$(basename "$f" .reel).gif" --res 120 -q
+          done
+      - name: WebAssembly build
+        run: cargo build --release -p mathreel-wasm --target wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Node package
+        shell: bash
+        run: |
+          cd npm
+          npm run build
+          npm test
+          npm pack
+      - name: Native and WebAssembly output match
+        shell: bash
+        run: |
+          ./target/release/mathreel render examples/pythagoras.reel -o native.gif --res 120 -q
+          node npm/bin/mathreel.js render examples/pythagoras.reel -o wasm.gif --res 120 -q
+          cmp native.gif wasm.gif
+
+  msrv:
+    name: minimum Rust version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.82
+      - run: cargo build -p mathreel -p mathreel-cli
