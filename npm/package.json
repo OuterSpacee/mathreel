@@ -1,0 +1,35 @@
+{
+  "name": "mathreel",
+  "version": "0.1.0",
+  "description": "Math explainer animations from a short script: TeX math, plots, morphs. GIF, APNG, PNG, SVG, HTML and MP4 output. No Python, LaTeX or Cairo.",
+  "license": "Apache-2.0",
+  "author": "OuterSpacee",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OuterSpacee/mathreel.git"
+  },
+  "homepage": "https://github.com/OuterSpacee/mathreel#readme",
+  "keywords": ["math", "animation", "manim", "tex", "latex", "gif", "mcp", "explainer", "wasm"],
+  "type": "commonjs",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "bin": {
+    "mathreel": "bin/mathreel.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "mathreel.wasm",
+    "fonts/",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/test.js"
+  }
+}

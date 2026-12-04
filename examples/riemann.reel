@@ -1,0 +1,31 @@
+# Riemann sums converge to the area under a curve
+scene(aspect="16:9")
+
+f = x => 0.25*x^2 - x + 2.2
+ax = axes(x_range=(0, 6, 1), y_range=(0, 5, 1), width=7.5, height=5.2, at=(-2.4, -0.5))
+graph_f = plot(ax, f, color=yellow, width=6)
+title = tex("\int_1^5 f(x)\,dx", size=72, at=(2.9, 2.3), anchor="left")
+
+n = value(4)
+rects = riemann(ax, f, x_range=(1, 5), n=n, method="mid", colors=[blue, teal], opacity=0.8)
+fn approx(k) {
+  dx = 4 / round(k)
+  s = 0
+  for i in 0..round(k) { s = s + f(1 + (i + 0.5)*dx) * dx }
+  return s
+}
+count = tex("n =", size=54, at=(2.9, 0.6), anchor="left")
+nval = number(round(n), digits=0, size=54, right_of=count, buff=0.2)
+sum = tex("S_n \approx", size=54, at=(2.9, -0.5), anchor="left")
+sval = number(approx(n), digits=3, size=54, right_of=sum, buff=0.2, color=teal)
+exact = tex("\text{exact: } \tfrac{107}{15} \approx 7.133", size=50, at=(2.9, -1.8), anchor="left", color=muted)
+
+play(create(ax), create(graph_f), duration=1.5)
+write(title)
+play(create(rects, lag=0.15), fade_in(count), fade_in(nval), fade_in(sum), fade_in(sval))
+wait(0.5)
+set(n, 8, duration=1.5)
+set(n, 16, duration=1.5)
+set(n, 64, duration=2)
+write(exact)
+wait(1.5)

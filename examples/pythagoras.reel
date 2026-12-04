@@ -1,0 +1,40 @@
+# The Pythagorean theorem: the squares on the legs fill the square on the hypotenuse
+scene(aspect="16:9")
+
+k = 0.62
+A = (-3.4, -0.8)
+B = A + (4*k, 0)
+C = A + (0, 3*k)
+
+# square on the side p -> q, outside the triangle (corners listed counter-clockwise)
+fn side_square(p, q, col) {
+  d = q - p
+  n = (d.y, -d.x)
+  return polygon([p, q, q + n, p + n], color=col, fill=col, fill_opacity=0.35, width=4)
+}
+
+tri = polygon([A, B, C], color=fg, fill=fg, fill_opacity=0.08, width=5)
+corner = angle(B, A, C, r=0.3, color=fg)
+sq_a = side_square(A, B, blue)
+sq_b = side_square(C, A, green)
+sq_c = side_square(B, C, orange)
+
+# each side is named just outside the triangle; its square later grows from that side
+la = tex("a", size=56, at=midpoint(A, B) - (0, 0.34))
+lb = tex("b", size=56, at=midpoint(A, C) - (0.34, 0))
+lc = tex("c", size=56, at=midpoint(B, C) + (0.6, 0.8)*0.36)
+a2 = tex("a^2", size=60, at=sq_a.center, color=blue)
+b2 = tex("b^2", size=60, at=sq_b.center, color=green)
+c2 = tex("c^2", size=60, at=sq_c.center, color=orange)
+
+play(create(tri), create(corner), duration=1.2)
+play(write(la), write(lb), write(lc))
+wait(0.4)
+play(create(sq_a), create(sq_b), create(sq_c), lag=0.4, duration=2)
+play(morph(la, a2), morph(lb, b2), morph(lc, c2), lag=0.3)
+wait(0.5)
+
+eq = tex("{\color{blue}a^2} + {\color{green}b^2} = {\color{orange}c^2}", size=84, at=(3.6, 0.4))
+morph(group(copy(a2), copy(b2), copy(c2)), eq, duration=1.6)
+circumscribe(eq, color=yellow)
+wait(1.5)

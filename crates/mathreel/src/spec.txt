@@ -1,0 +1,19 @@
+Script: one statement per line, # comments, raw strings ("\frac{a}{b}").
+Frame: origin centre, y up, short side 8 (16:9: x within 7.1).
+x = expr | fn f(a, b=1) { return a+b } | f = x => x^2 | for i in 0..n { } | if c { } else { } | par { } | seq { }
+scene(aspect="16:9"|"1:1"|"9:16", theme="dark"|"light", fps=30) must be first.
+
+Objects start hidden:
+circle(r) dot(at) rect(w,h) square(s) polygon(pts) line(a,b) arrow(a,b) vector(v) arc(r,start=,end=) curve(pts) brace(obj,label=) angle(a,o,b) text(s,size=40) tex(s,size=48) number(x,digits=2) group(objs,arrange="right") copy(obj)
+axes(x_range=(a,b,step),y_range=,x_label=) number_line() plane() plot(ax,f) parametric(t=>(x,y)) area(ax,f,x_range=) riemann(ax,f,x_range=,n=) tangent(ax,f,x) vector_field((x,y)=>(u,v)) bar_chart(vals) graph(n,edges=[(0,1)],layout="tree") table(rows)
+Options: color= fill= fill_opacity= width= dash=true opacity= z= fixed=true at=(x,y) below=|above=|left_of=|right_of=obj buff= edge="top_left"
+Use: obj.center .top .left .width .start, ax.c2p(x,y), g.node(i), grp[i]
+
+A bare animation plays it. play(a, b, lag=) runs together; wait(t).
+create write uncreate fade_in(shift=) fade_out grow shrink show hide move(obj,(x,y)|by=) rotate(obj,deg) scale(obj,k) recolor(obj,c) indicate circumscribe highlight flash morph(a,b) apply_matrix(obj,[[a,b],[c,d]]) camera(center=,zoom=) set(k,v)
+All take duration= ease= delay= lag=. Eases: smooth linear in out in_out back elastic bounce there_and_back
+k = value(0): objects whose arguments read k or another object's position update every frame.
+
+Colours: blue teal green yellow orange red pink purple gray fg bg muted "#rrggbb"; fill=[c1,c2] gradient.
+Math: sin cos sqrt abs exp ln floor round min max clamp polar dist len range append swap str fmt random(seed)
+TeX: \frac \sqrt ^ _ \sum \int \lim \left( matrix pmatrix cases aligned \text \color{red}{} \vec \hat greek

@@ -1,0 +1,27 @@
+# Building a square wave from sine waves
+scene(aspect="16:9")
+
+ax = axes(x_range=(-7, 7, 1), y_range=(-1.6, 1.6, 0.5), width=12.4, height=4.4, at=(0, -0.9), numbers=false, tips=false)
+square_wave = x => sign(sin(x))
+target = plot(ax, square_wave, color=muted, width=3, dash=true, samples=600)
+
+fn partial(x, n) {
+  s = 0
+  for k in 1..round(n) + 1 { s = s + sin((2*k - 1)*x) / (2*k - 1) }
+  return 4 / pi * s
+}
+n = value(1)
+wave = plot(ax, x => partial(x, n), color=blue, width=6, samples=700)
+title = tex("f(x) = \frac{4}{\pi}\sum_{k=1}^{n} \frac{\sin\big((2k-1)x\big)}{2k-1}", size=54, edge="top")
+nlabel = tex("n =", size=52, at=(4.6, 2.3))
+nval = number(round(n), digits=0, size=52, right_of=nlabel, buff=0.2, color=blue)
+
+play(create(ax), write(title), duration=1.5)
+create(target)
+play(create(wave), fade_in(nlabel), fade_in(nval))
+for k in [2, 3, 5, 8, 13, 25] {
+  set(n, k, duration=0.9, ease="linear")
+  wait(0.25)
+}
+indicate(nval)
+wait(1)

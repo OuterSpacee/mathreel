@@ -1,0 +1,76 @@
+# A forward pass through a small neural network
+scene(aspect="16:9")
+
+sizes = [3, 4, 4, 2]
+gap_x = 3.0
+gap_y = 1.25
+x_start = -(len(sizes) - 1) * gap_x / 2
+
+fn node_pos(l, i) {
+  n = sizes[l]
+  return (x_start + l * gap_x, ((n - 1) / 2 - i) * gap_y - 0.3)
+}
+
+# activations shown as fill strength (fixed numbers so the result is reproducible)
+fn act(l, i) = 0.25 + 0.75 * random(l * 10 + i)
+
+title = text("Forward pass", size=56, edge="top")
+layers = []
+for l in 0..len(sizes) {
+  col = []
+  for i in 0..sizes[l] {
+    col = append(col, circle(0.36, at=node_pos(l, i), color=blue, fill=bg, width=4, z=2))
+  }
+  layers = append(layers, col)
+}
+
+edges = []
+for l in 0..len(sizes) - 1 {
+  es = []
+  for i in 0..sizes[l] {
+    for j in 0..sizes[l + 1] {
+      es = append(es, line(layers[l][i], layers[l + 1][j], color=muted, width=2, opacity=0.5))
+    }
+  }
+  edges = append(edges, es)
+}
+
+labels = [text("input", size=46, color=muted, below=layers[0][2]), text("output", size=46, color=muted, below=layers[3][1])]
+
+play(write(title), fade_in(layers[0], lag=0.1), fade_in(layers[1], lag=0.1), fade_in(layers[2], lag=0.1), fade_in(layers[3], lag=0.1))
+play(create(edges[0], lag=0.03), create(edges[1], lag=0.03), create(edges[2], lag=0.03), fade_in(labels), duration=1.5)
+
+# inputs light up
+fills = []
+for i in 0..sizes[0] {
+  fills = append(fills, circle(0.36, at=node_pos(0, i), color=yellow, fill=yellow, fill_opacity=act(0, i), width=4, z=3))
+}
+play(fade_in(fills, lag=0.15))
+
+for l in 0..len(sizes) - 1 {
+  # signals travel along every edge of this layer
+  pulses = []
+  for i in 0..sizes[l] {
+    for j in 0..sizes[l + 1] {
+      pulses = append(pulses, dot(node_pos(l, i), r=0.07, color=yellow, z=4))
+    }
+  }
+  moves = []
+  k = 0
+  for i in 0..sizes[l] {
+    for j in 0..sizes[l + 1] {
+      moves = append(moves, move(pulses[k], node_pos(l + 1, j)))
+      k = k + 1
+    }
+  }
+  play(recolor(edges[l], yellow), show(pulses), duration=0.3)
+  play(moves, duration=1.0, ease="in_out")
+  out = []
+  for j in 0..sizes[l + 1] {
+    out = append(out, circle(0.36, at=node_pos(l + 1, j), color=yellow, fill=yellow, fill_opacity=act(l + 1, j), width=4, z=3))
+  }
+  play(hide(pulses), fade_in(out, lag=0.1), recolor(edges[l], muted), duration=0.6)
+}
+result = tex("\hat y", size=72, right_of=layers[3][0], buff=0.4, color=yellow)
+write(result)
+wait(1.2)

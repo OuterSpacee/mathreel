@@ -1,0 +1,26 @@
+# Sine as the height of a point on the unit circle
+scene(aspect="16:9")
+
+R = 1.6
+c0 = (-4.4, 0)
+circ = circle(R, color=fg, width=4, at=c0)
+xaxis = line((-6.4, 0), (6.5, 0), color=muted, width=2)
+ax = axes(x_range=(0, 6.3, 1), y_range=(-1, 1, 1), width=8.6, height=2*R, at=(2.3, 0), numbers=false, tips=false, color=muted)
+lab = tex("y = \sin\theta", size=60, at=(2.4, 2.8), color=yellow)
+
+th = value(0)
+p = c0 + polar(R, th * 180 / pi)
+radius = line(c0, c0 + polar(R, th * 180 / pi), color=blue, width=5)
+arc_th = arc(0.45, start=0, end=th * 180 / pi, center=c0, color=blue, width=4)
+height = line(c0 + (R*cos(th), 0), c0 + polar(R, th * 180 / pi), color=yellow, width=5)
+dot1 = dot(c0 + polar(R, th * 180 / pi), color=yellow, r=0.09)
+wave = plot(ax, sin, x_range=(0, max(th, 0.001)), color=yellow, width=5)
+dot2 = dot(ax.c2p(th, sin(th)), color=yellow, r=0.09)
+link = line(c0 + polar(R, th * 180 / pi), ax.c2p(th, sin(th)), color=yellow, width=2, dash=true, opacity=0.6)
+thlabel = tex("\theta", size=48, at=c0 + polar(0.75, th * 90 / pi), color=blue)
+
+play(create(circ), create(xaxis), create(ax), write(lab), duration=1.5)
+play(create(radius), fade_in(dot1), fade_in(height), fade_in(arc_th), fade_in(thlabel))
+play(fade_in(dot2), fade_in(link), fade_in(wave))
+set(th, 2*pi, duration=6, ease="linear")
+wait(1)

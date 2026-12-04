@@ -1,0 +1,16 @@
+[package]
+name = "mathreel"
+description = "Math animation engine: a short scene script to GIF, APNG, SVG/HTML or MP4, with TeX-style math layout built in."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tiny-skia-path = { version = "0.11", default-features = false, features = ["no-std-float"] }
+ttf-parser = { version = "0.25", default-features = false, features = ["opentype-layout", "no-std-float"] }
+libm = "0.2"
+png = "0.18"
+gif = { version = "0.14", default-features = false, features = ["std"] }
+weezl = "0.1"

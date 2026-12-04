@@ -1,0 +1,38 @@
+# Deriving the quadratic formula by completing the square
+scene(aspect="16:9")
+
+title = text("Completing the square", size=56, edge="top", color=muted)
+steps = [
+  "ax^2 + bx + c = 0",
+  "x^2 + \frac{b}{a}x + \frac{c}{a} = 0",
+  "x^2 + \frac{b}{a}x = -\frac{c}{a}",
+  "x^2 + \frac{b}{a}x + \frac{b^2}{4a^2} = \frac{b^2}{4a^2} - \frac{c}{a}",
+  "\left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}",
+  "x + \frac{b}{2a} = \pm\frac{\sqrt{b^2 - 4ac}}{2a}",
+  "x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}"
+]
+notes = [
+  "",
+  "divide by a",
+  "move the constant",
+  "add the same amount to both sides",
+  "factor the left side",
+  "take the square root",
+  "solve for x"
+]
+
+eq = tex(steps[0], size=80)
+write(title)
+write(eq, duration=1.5)
+wait(0.6)
+for i in 1..len(steps) {
+  note = text(notes[i], size=46, at=(0, -2.4), color=yellow)
+  nxt = tex(steps[i], size=80)
+  play(morph(eq, nxt), fade_in(note, shift=(0, 0.2)), duration=1.4)
+  wait(0.9)
+  fade_out(note, duration=0.4)
+  eq = nxt
+}
+box = rect(eq.width + 0.6, eq.height + 0.5, at=eq.center, color=yellow, width=5, radius=0.1)
+create(box)
+wait(1.5)

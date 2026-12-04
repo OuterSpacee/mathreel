@@ -1,0 +1,30 @@
+# mathreel
+
+> A small, dependency-free command (and WebAssembly module) that turns a short scene script into a math explainer animation: GIF, APNG, PNG frames, animated SVG, HTML player or MP4, with TeX math typesetting built in. Designed to be driven by AI agents: a 600-token language spec, errors with line, column and fix hints, lint, inspect and contact-sheet previews, and an MCP server.
+
+Run `mathreel spec` for the whole language. Typical loop: write `scene.reel`, run `mathreel lint scene.reel --json`, look at `mathreel preview scene.reel`, then `mathreel render scene.reel -o out.gif`. Strings are raw, so TeX uses single backslashes: `tex("\frac{a}{b}")`.
+
+## Docs
+
+- [README](README.md): overview, install, commands, measured sizes and speeds, limitations
+- [Language guide](docs/guide.md): every function, option, animation and TeX command
+- [Skill](SKILL.md): how an agent should write, check and render scenes
+- [Spec](crates/mathreel/src/spec.txt): the text printed by `mathreel spec`
+
+## Examples
+
+- [Pythagorean theorem](examples/pythagoras.reel): labelled sides, squares on the sides, equation morph
+- [Derivative](examples/derivative.reel): tangent line and live slope with a value tracker
+- [Riemann sums](examples/riemann.reel): rectangles refining as n grows
+- [Fourier series](examples/fourier.reel): partial sums of a square wave
+- [Unit circle](examples/unit_circle.reel): sine traced from a rotating radius
+- [Linear maps](examples/matrix.reel): a shear, then a quarter turn, and their product BA
+- [Quadratic formula](examples/quadratic.reel): completing the square with morphing steps
+- [Neural network](examples/neural_network.reel): a forward pass
+- [Bubble sort](examples/bubble_sort.reel), [Binary search](examples/binary_search.reel): algorithms
+
+## Optional
+
+- [Benchmarks](bench/results.md): measured by bench/bench.py
+- [Contributing](CONTRIBUTING.md)
+- [Agents working on the code](AGENTS.md)

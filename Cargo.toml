@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/mathreel", "crates/mathreel-cli", "crates/mathreel-wasm"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/OuterSpacee/mathreel"
+rust-version = "1.82"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

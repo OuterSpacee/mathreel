@@ -1,0 +1,23 @@
+# The derivative as the slope of the tangent line
+scene(aspect="16:9")
+
+f = x => 0.15*x^3 - 0.9*x + 0.5
+df = x => 0.45*x^2 - 0.9
+
+ax = axes(x_range=(-4, 4, 1), y_range=(-3, 3, 1), width=8, height=6, at=(-2.6, -0.2), x_label="x", y_label="y")
+curve = plot(ax, f, color=blue)
+title = tex("f(x) = 0.15x^3 - 0.9x + 0.5", size=56, edge="top_right", color=blue)
+
+x0 = value(-3)
+p = dot(ax.c2p(x0, f(x0)), color=yellow, r=0.09)
+t = tangent(ax, f, x0, length=3.2, color=yellow)
+slope = number(df(x0), digits=2, size=56, color=yellow, at=(4.3, 0.2))
+label = tex("f'(x) =", size=56, left_of=slope, buff=0.2)
+
+play(create(ax), write(title), duration=1.5)
+create(curve, duration=1.5)
+play(grow(p), create(t), write(label), write(slope))
+set(x0, 3, duration=4)
+set(x0, 1.34, duration=2)
+indicate(slope, scale=1.3)
+wait(1)

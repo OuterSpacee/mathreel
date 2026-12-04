@@ -1,0 +1,33 @@
+# Two linear maps, one after the other: a shear A, then a quarter turn B.
+# Applying B to the sheared plane gives the product BA.
+scene(aspect="16:9")
+
+backdrop = plane(x_range=(-8, 8, 1), y_range=(-5, 5, 1), opacity=0.3)
+grid = plane(x_range=(-4, 4, 1), y_range=(-3, 3, 1))
+unit = polygon([(0, 0), (1, 0), (1, 1), (0, 1)], color=yellow, fill=yellow, fill_opacity=0.35, width=3)
+i_hat = vector((1, 0), color=green, width=6)
+j_hat = vector((0, 1), color=red, width=6)
+world = group(grid, unit, i_hat, j_hat)
+
+mb = tex("B = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}", size=52, edge="top_right", buff=0.45, fixed=true, z=6)
+ma = tex("A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}", size=52, left_of=mb, buff=0.6, fixed=true, z=6)
+cap_a = text("shear", size=30, color=muted, below=ma, buff=0.12, fixed=true, z=6)
+cap_b = text("quarter turn", size=30, color=muted, below=mb, buff=0.12, fixed=true, z=6)
+row1 = rect(mb.right.x - ma.left.x + 0.5, mb.top.y - cap_b.bottom.y + 0.4, at=((ma.left.x + mb.right.x)/2, (mb.top.y + cap_b.bottom.y)/2), color=bg, fill=bg, fill_opacity=0.85, stroke=false, radius=0.12, fixed=true, z=5)
+
+det = tex("\det(BA) = 1", size=46, at=(mb.right.x, ma.center.y - 2.1), anchor="right", fixed=true, z=6)
+mba = tex("BA = \begin{bmatrix} 0 & -1 \\ 1 & 1 \end{bmatrix}", size=52, color=yellow, left_of=det, buff=0.5, fixed=true, z=6)
+row2 = rect(det.right.x - mba.left.x + 0.5, mba.height + 0.4, at=(mba.left + det.right)*0.5, color=bg, fill=bg, fill_opacity=0.85, stroke=false, radius=0.12, fixed=true, z=5)
+
+play(fade_in(backdrop), create(grid, lag=0.02), duration=1.5)
+play(grow(i_hat), grow(j_hat), fade_in(unit))
+play(fade_in(row1), write(ma), fade_in(cap_a))
+apply_matrix(world, [[1, 1], [0, 1]], duration=2)
+wait(0.4)
+play(write(mb), fade_in(cap_b))
+apply_matrix(world, [[0, -1], [1, 0]], duration=2)
+wait(0.4)
+play(fade_in(row2), write(mba))
+write(det)
+indicate(mba)
+wait(1.2)

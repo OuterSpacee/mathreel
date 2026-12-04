@@ -1,0 +1,67 @@
+# Binary search: halve the range until the target is found
+scene(aspect="16:9")
+
+vals = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+target = 23
+n = len(vals)
+w = 1.15
+x0 = -(n - 1) * w / 2
+y0 = 0.2
+
+title = tex("\text{find } 23 \text{ in a sorted list}", size=56, edge="top")
+cells = []
+for i in 0..n {
+  box = square(1.0, at=(x0 + i*w, y0), color=blue, fill=blue, fill_opacity=0.15)
+  num = tex(str(vals[i]), size=50, at=(x0 + i*w, y0))
+  idx = text(str(i), size=32, at=(x0 + i*w, y0 + 0.8), color=muted)
+  cells = append(cells, group(box, num, idx))
+}
+
+# an arrow under (or over) cell i with a name
+fn pointer(i, name, col, over=false) {
+  x = x0 + i*w
+  if over {
+    return group(arrow((x, y0 + 2.0), (x, y0 + 0.95), color=col, width=5), tex(name, size=50, at=(x, y0 + 2.35), color=col))
+  }
+  return group(arrow((x, y0 - 1.6), (x, y0 - 0.65), color=col, width=5), tex(name, size=50, at=(x, y0 - 1.95), color=col))
+}
+
+play(write(title), fade_in(cells, lag=0.06))
+
+lo = 0
+hi = n - 1
+plo = pointer(lo, "lo", teal)
+phi = pointer(hi, "hi", pink)
+play(fade_in(plo, shift=(0, -0.3)), fade_in(phi, shift=(0, -0.3)))
+
+found = false
+for step in 0..4 {
+  if not found {
+    mid = floor((lo + hi) / 2)
+    pm = pointer(mid, "mid", yellow, over=true)
+    play(fade_in(pm, shift=(0, 0.3)), recolor(cells[mid][0], yellow), duration=0.6)
+    wait(0.3)
+    if vals[mid] == target {
+      found = true
+      play(recolor(cells[mid][0], green), recolor(cells[mid][1], green), fade_out(pm))
+      circumscribe(cells[mid], color=green)
+    } else {
+      if vals[mid] < target {
+        dropped = []
+        for k in lo..mid + 1 { dropped = append(dropped, cells[k]) }
+        old = lo
+        lo = mid + 1
+        play(recolor(dropped, muted), fade_out(pm))
+        move(plo, by=((lo - old) * w, 0), duration=0.6)
+      } else {
+        dropped = []
+        for k in mid..hi + 1 { dropped = append(dropped, cells[k]) }
+        old = hi
+        hi = mid - 1
+        play(recolor(dropped, muted), fade_out(pm))
+        move(phi, by=((hi - old) * w, 0), duration=0.6)
+      }
+    }
+  }
+}
+wait(1.2)

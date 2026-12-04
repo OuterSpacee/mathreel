@@ -1,0 +1,38 @@
+# Bubble sort: neighbours swap until the largest values bubble to the end
+scene(aspect="16:9")
+
+vals = [5, 2, 6, 1, 4, 3]
+n = len(vals)
+w = 1.5
+x0 = -(n - 1) * w / 2
+base = -2.7
+
+fn bar(v, i) {
+  h = 0.75 * v
+  return group(
+    rect(1.1, h, at=(x0 + i*w, base + h/2), color=blue, fill=blue, fill_opacity=0.85, radius=0.06),
+    tex(str(v), size=52, at=(x0 + i*w, base + h + 0.4))
+  )
+}
+
+title = text("Bubble sort", size=64, edge="top")
+bars = []
+for i in 0..n { bars = append(bars, bar(vals[i], i)) }
+
+play(write(title), fade_in(bars, shift=(0, -0.4), lag=0.15))
+
+for pass in 0..n - 1 {
+  for j in 0..n - 1 - pass {
+    play(recolor(bars[j][0], yellow), recolor(bars[j + 1][0], yellow), duration=0.2)
+    if vals[j] > vals[j + 1] {
+      play(move(bars[j], by=(w, 0)), move(bars[j + 1], by=(-w, 0)), duration=0.4)
+      bars = swap(bars, j, j + 1)
+      vals = swap(vals, j, j + 1)
+    }
+    play(recolor(bars[j][0], blue), recolor(bars[j + 1][0], blue), duration=0.15)
+  }
+  recolor(bars[n - 1 - pass][0], green, duration=0.25)
+}
+recolor(bars[0][0], green, duration=0.25)
+play(indicate(title, color=green))
+wait(1)

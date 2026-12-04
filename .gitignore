@@ -1,0 +1,10 @@
+/target
+/.venv
+/tools/fonts/src
+node_modules/
+/npm/mathreel.wasm
+/npm/LICENSE
+/npm/NOTICE
+/npm/fonts
+*.tgz
+/out

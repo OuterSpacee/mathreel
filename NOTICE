@@ -1,0 +1,15 @@
+mathreel
+Copyright 2026 OuterSpacee
+https://github.com/OuterSpacee/mathreel
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). If you pass this software on, in
+source or binary form, changed or not, this NOTICE file has to go with it (section 4 of the
+licence).
+
+The binary and the WebAssembly module embed subsets of two fonts, which keep their own licences:
+
+- Latin Modern Math (as the subset "Reel Math"), GUST Font License, i.e. the LaTeX Project
+  Public License 1.3c plus a request to rename modified versions.
+- Inter Regular and SemiBold, SIL Open Font License 1.1.
+
+The licence texts and the details are in crates/mathreel/fonts (in the npm package: fonts/).
