@@ -104,23 +104,16 @@ in `play(...)` or `par { }` blocks, with easing, delays and staggering. The
 
 ## Install
 
-Nothing is published to a package registry yet. Build from source with stable Rust
-(developed with 1.99; the manifest declares 1.82 as the minimum, which the CI workflow
-checks):
-
 ```sh
-git clone https://github.com/OuterSpacee/mathreel
-cd mathreel
-cargo install --path crates/mathreel-cli     # or: cargo build --release
+npm install -g mathreel       # WebAssembly build, Node 18 or newer; or run it once with `npx mathreel ...`
 ```
 
-The Node package (`npm/`) wraps the WebAssembly build and needs no compiler on the
-machine that uses it:
+The npm package wraps the WebAssembly build and needs no compiler. The native binary is
+built from source with stable Rust (developed with 1.99; the manifest declares 1.82 as the
+minimum, which the CI workflow checks; the crates are not on crates.io yet):
 
 ```sh
-cargo build --release -p mathreel-wasm --target wasm32-unknown-unknown
-cd npm && npm run build && npm pack           # mathreel-0.1.0.tgz
-npm install ./mathreel-0.1.0.tgz              # in your project; gives the same mathreel command
+cargo install --git https://github.com/OuterSpacee/mathreel mathreel-cli    # binary `mathreel`
 ```
 
 ## Commands
