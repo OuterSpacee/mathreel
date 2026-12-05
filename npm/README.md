@@ -15,4 +15,4 @@ const gif = mr.render('c = circle(1)\ncreate(c)', { format: "gif", res: 360 });
 
 MP4 output pipes frames to `ffmpeg` when it is on PATH. See the main repository for the language guide and examples: https://github.com/OuterSpacee/mathreel
 
-Licence: Apache-2.0 (see LICENSE and NOTICE). The WebAssembly module embeds subsets of Latin Modern Math (GUST Font License, that is LPPL 1.3c) and Inter (SIL Open Font License 1.1); their licence texts are in `fonts/`.
+Licence: Apache-2.0 (see LICENSE and NOTICE). The WebAssembly module embeds subsets of STIX Two Math (renamed "Reel Math") and Inter, both under the SIL Open Font License 1.1; their licence texts are in `fonts/`.

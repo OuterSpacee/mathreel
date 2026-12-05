@@ -1,7 +1,8 @@
 //! Embedded fonts, glyph outlines and kerning.
 //!
-//! * `Math`: a subset of Latin Modern Math (GUST Font License), used for TeX layout and
-//!   for the serif text style. Renamed "Reel Math" inside the file, as that licence asks.
+//! * `Math`: a subset of STIX Two Math (SIL Open Font License 1.1), used for TeX layout and
+//!   for the serif text style. Renamed "Reel Math" inside the file: a modified version may
+//!   not use the font's Reserved Font Name, and "STIX" is a trademark.
 //! * `Sans` / `SansBold`: subsets of Inter Regular and SemiBold (SIL Open Font License 1.1).
 //!
 //! See `crates/mathreel/fonts/README.md` and the licence files next to the fonts.

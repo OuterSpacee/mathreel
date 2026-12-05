@@ -242,7 +242,7 @@ number.
 
 ## TeX
 
-`tex()` typesets a large subset of LaTeX math with the Latin Modern Math font and the
+`tex()` typesets a large subset of LaTeX math with the STIX Two Math font and the
 TeX layout rules (the OpenType MATH table drives sizes, spacing and delimiters).
 
 * Structure: `^ _ \frac \dfrac \tfrac \cfrac \binom \dbinom \tbinom \sqrt \sqrt[n]`,

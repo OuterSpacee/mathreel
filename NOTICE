@@ -6,10 +6,13 @@ Licensed under the Apache License, Version 2.0 (see LICENSE). If you pass this s
 source or binary form, changed or not, this NOTICE file has to go with it (section 4 of the
 licence).
 
-The binary and the WebAssembly module embed subsets of two fonts, which keep their own licences:
+The binary and the WebAssembly module embed subsets of two fonts, which keep their own licence,
+the SIL Open Font License 1.1:
 
-- Latin Modern Math (as the subset "Reel Math"), GUST Font License, i.e. the LaTeX Project
-  Public License 1.3c plus a request to rename modified versions.
-- Inter Regular and SemiBold, SIL Open Font License 1.1.
+- STIX Two Math 2.13 (as the renamed subset "Reel Math"). Copyright 2001-2021 The STIX Fonts
+  Project Authors (https://github.com/stipub/stixfonts), with Reserved Font Name "TM Math".
+  STIX Fonts is a trademark of The Institute of Electrical and Electronics Engineers, Inc.
+- Inter Regular and SemiBold. Copyright (c) 2016 The Inter Project Authors
+  (https://github.com/rsms/inter).
 
 The licence texts and the details are in crates/mathreel/fonts (in the npm package: fonts/).

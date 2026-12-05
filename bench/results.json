@@ -8,10 +8,10 @@
  },
  "version": "mathreel 0.1.0",
  "sizes": {
-  "native_binary": 1482752,
-  "wasm": 1145208,
-  "wasm_gzip": 519643,
-  "embedded_fonts": 307184
+  "native_binary": 1419264,
+  "wasm": 1081921,
+  "wasm_gzip": 503202,
+  "embedded_fonts": 242056
  },
  "spec": {
   "chars": 1891,
@@ -23,128 +23,128 @@
    "example": "binary_search",
    "duration_s": 11.83,
    "frames": 356,
-   "check_ms": 9.7,
-   "gif360_ms": 957,
-   "gif360_bytes": 211771,
-   "gif360_fps_rendered": 372.0,
-   "gif360_one_thread_ms": 2262,
-   "png1080_ms": 130.9
+   "check_ms": 8.8,
+   "gif360_ms": 574,
+   "gif360_bytes": 215210,
+   "gif360_fps_rendered": 620.6,
+   "gif360_one_thread_ms": 2193,
+   "png1080_ms": 94.7
   },
   {
    "example": "bubble_sort",
    "duration_s": 13.65,
    "frames": 411,
-   "check_ms": 13.5,
-   "gif360_ms": 860,
-   "gif360_bytes": 433995,
-   "gif360_fps_rendered": 478.0,
-   "gif360_one_thread_ms": 1696,
-   "png1080_ms": 91.9
+   "check_ms": 8.1,
+   "gif360_ms": 740,
+   "gif360_bytes": 427548,
+   "gif360_fps_rendered": 555.6,
+   "gif360_one_thread_ms": 1853,
+   "png1080_ms": 132.7
   },
   {
    "example": "derivative",
    "duration_s": 11.9,
    "frames": 358,
-   "check_ms": 8.4,
-   "gif360_ms": 783,
-   "gif360_bytes": 348294,
-   "gif360_fps_rendered": 457.3,
-   "gif360_one_thread_ms": 1662,
-   "png1080_ms": 143.3
+   "check_ms": 13.2,
+   "gif360_ms": 771,
+   "gif360_bytes": 355535,
+   "gif360_fps_rendered": 464.5,
+   "gif360_one_thread_ms": 1854,
+   "png1080_ms": 133.8
   },
   {
    "example": "fourier",
    "duration_s": 12.3,
    "frames": 370,
-   "check_ms": 12.0,
-   "gif360_ms": 774,
-   "gif360_bytes": 217925,
-   "gif360_fps_rendered": 478.2,
-   "gif360_one_thread_ms": 3251,
-   "png1080_ms": 129.9
+   "check_ms": 10.7,
+   "gif360_ms": 677,
+   "gif360_bytes": 218561,
+   "gif360_fps_rendered": 546.4,
+   "gif360_one_thread_ms": 3559,
+   "png1080_ms": 134.2
   },
   {
    "example": "matrix",
    "duration_s": 13.63,
    "frames": 410,
-   "check_ms": 8.6,
-   "gif360_ms": 1000,
-   "gif360_bytes": 1209543,
-   "gif360_fps_rendered": 410.0,
-   "gif360_one_thread_ms": 2068,
-   "png1080_ms": 120.6
+   "check_ms": 9.0,
+   "gif360_ms": 896,
+   "gif360_bytes": 1179642,
+   "gif360_fps_rendered": 457.5,
+   "gif360_one_thread_ms": 2498,
+   "png1080_ms": 143.9
   },
   {
    "example": "neural_network",
    "duration_s": 12.9,
    "frames": 389,
-   "check_ms": 10.1,
-   "gif360_ms": 783,
-   "gif360_bytes": 304967,
-   "gif360_fps_rendered": 496.8,
-   "gif360_one_thread_ms": 1817,
-   "png1080_ms": 145.7
+   "check_ms": 17.2,
+   "gif360_ms": 742,
+   "gif360_bytes": 307318,
+   "gif360_fps_rendered": 524.2,
+   "gif360_one_thread_ms": 2058,
+   "png1080_ms": 148.6
   },
   {
    "example": "pythagoras",
    "duration_s": 12.72,
    "frames": 383,
-   "check_ms": 9.0,
-   "gif360_ms": 703,
-   "gif360_bytes": 127922,
-   "gif360_fps_rendered": 544.8,
-   "gif360_one_thread_ms": 1736,
-   "png1080_ms": 101.5
+   "check_ms": 7.9,
+   "gif360_ms": 561,
+   "gif360_bytes": 129701,
+   "gif360_fps_rendered": 682.4,
+   "gif360_one_thread_ms": 1321,
+   "png1080_ms": 98.3
   },
   {
    "example": "quadratic",
    "duration_s": 22.73,
    "frames": 683,
-   "check_ms": 9.5,
-   "gif360_ms": 1108,
-   "gif360_bytes": 745382,
-   "gif360_fps_rendered": 616.5,
-   "gif360_one_thread_ms": 2286,
-   "png1080_ms": 86.9
+   "check_ms": 8.3,
+   "gif360_ms": 821,
+   "gif360_bytes": 769739,
+   "gif360_fps_rendered": 831.8,
+   "gif360_one_thread_ms": 2057,
+   "png1080_ms": 92.7
   },
   {
    "example": "riemann",
    "duration_s": 12.59,
    "frames": 379,
-   "check_ms": 7.2,
-   "gif360_ms": 622,
-   "gif360_bytes": 335035,
-   "gif360_fps_rendered": 609.8,
-   "gif360_one_thread_ms": 1417,
-   "png1080_ms": 114.4
+   "check_ms": 8.6,
+   "gif360_ms": 630,
+   "gif360_bytes": 334036,
+   "gif360_fps_rendered": 601.2,
+   "gif360_one_thread_ms": 1534,
+   "png1080_ms": 149.6
   },
   {
    "example": "unit_circle",
    "duration_s": 10.3,
    "frames": 310,
-   "check_ms": 6.8,
-   "gif360_ms": 530,
-   "gif360_bytes": 278945,
-   "gif360_fps_rendered": 584.7,
-   "gif360_one_thread_ms": 1085,
-   "png1080_ms": 97.7
+   "check_ms": 8.1,
+   "gif360_ms": 527,
+   "gif360_bytes": 280694,
+   "gif360_fps_rendered": 588.1,
+   "gif360_one_thread_ms": 1115,
+   "png1080_ms": 98.3
   }
  ],
  "summary": {
-  "gif360_median_ms": 783,
-  "frames1080_fps": 84.2
+  "gif360_median_ms": 708,
+  "frames1080_fps": 90.5
  },
  "frames1080": {
   "example": "derivative",
   "frames": 358,
-  "ms": 4251,
-  "fps": 84.2
+  "ms": 3954,
+  "fps": 90.5
  },
  "mp4_1080": {
   "example": "derivative",
   "frames": 358,
-  "ms": 5251,
-  "bytes": 461745
+  "ms": 7079,
+  "bytes": 458599
  },
  "determinism": {
   "native_repeat_identical": true,

@@ -122,6 +122,15 @@ struct Consts {
     min_connector_overlap: f64,
 }
 
+/// TeX's text-style fraction shifts as a share of the display-style ones (Computer
+/// Modern: num2 / num1 = 0.394 / 0.677, denom2 / denom1 = 0.345 / 0.686).
+const TEXT_FRAC_NUM_RATIO: f64 = 0.582;
+const TEXT_FRAC_DEN_RATIO: f64 = 0.503;
+
+/// Least clear space between a base and the accent above it, in em. Some math fonts
+/// set accents almost on top of lowercase letters, which merges the two at video sizes.
+const ACCENT_GAP_MIN: f64 = 0.1;
+
 fn consts() -> &'static Consts {
     static C: std::sync::OnceLock<Consts> = std::sync::OnceLock::new();
     C.get_or_init(|| {
@@ -130,6 +139,12 @@ fn consts() -> &'static Consts {
         let c = math.constants.expect("MATH constants");
         let u = f.upem;
         let v = |x: ttf_parser::math::MathValue| x.value as f64 / u;
+        // Text-style fraction shifts are capped at TeX's proportions of the display-style
+        // ones (num2/num1 and denom2/denom1 of Computer Modern). STIX Two Math asks for
+        // nearly display-sized shifts in text style, which pulls inline and nested
+        // fractions far apart; the gap minimums below still keep both parts clear of the bar.
+        let num_display = v(c.fraction_numerator_display_style_shift_up());
+        let den_display = v(c.fraction_denominator_display_style_shift_down());
         Consts {
             script_scale: c.script_percent_scale_down() as f64 / 100.0,
             script_script_scale: c.script_script_percent_scale_down() as f64 / 100.0,
@@ -155,10 +170,10 @@ fn consts() -> &'static Consts {
             stack_bottom_display_shift_down: v(c.stack_bottom_display_style_shift_down()),
             stack_gap_min: v(c.stack_gap_min()),
             stack_display_gap_min: v(c.stack_display_style_gap_min()),
-            frac_num_shift_up: v(c.fraction_numerator_shift_up()),
-            frac_num_display_shift_up: v(c.fraction_numerator_display_style_shift_up()),
-            frac_den_shift_down: v(c.fraction_denominator_shift_down()),
-            frac_den_display_shift_down: v(c.fraction_denominator_display_style_shift_down()),
+            frac_num_shift_up: v(c.fraction_numerator_shift_up()).min(TEXT_FRAC_NUM_RATIO * num_display),
+            frac_num_display_shift_up: num_display,
+            frac_den_shift_down: v(c.fraction_denominator_shift_down()).min(TEXT_FRAC_DEN_RATIO * den_display),
+            frac_den_display_shift_down: den_display,
             frac_num_gap_min: v(c.fraction_numerator_gap_min()),
             frac_num_display_gap_min: v(c.fraction_num_display_style_gap_min()),
             frac_rule: v(c.fraction_rule_thickness()),
@@ -813,16 +828,18 @@ fn node_box(n: &Node, ctx: &Ctx) -> R<MBox> {
             // centre the brace over the body
             let dx = (b.w - br.w) / 2.0;
             let gap = 0.12 * s;
+            // place by the ink: brace glyphs can sit well above or below their baseline
+            let (_, iy0, _, iy1) = ink_bounds(&br);
             let mut out = MBox { w: b.w, ..MBox::empty() };
             if *over {
-                let y = b.h + gap + br.d;
-                out.h = y + br.h;
+                let y = b.h + gap - iy0;
+                out.h = y + iy1;
                 out.d = b.d;
                 br.shift(dx, y);
             } else {
-                let y = -b.d - gap - br.h;
+                let y = -b.d - gap - iy1;
                 out.h = b.h;
-                out.d = -y + br.d;
+                out.d = -(y + iy0);
                 br.shift(dx, y);
             }
             out.items.extend(br.items);
@@ -1130,12 +1147,18 @@ fn radical(index: Option<&Node>, body: &Node, ctx: &Ctx) -> R<MBox> {
     if let Some(ix) = index {
         let ib = node_box(ix, &ctx.with(MStyle::ScriptScript, false))?;
         x += k.radical_kern_before * s;
-        let raise = glyph_bottom + k.radical_degree_raise * total + ib.d;
-        out.h = out.h.max(raise + ib.h);
+        let mut raise = glyph_bottom + k.radical_degree_raise * total + ib.d;
         let iw = ib.w;
-        out.push_box(ib, x, raise);
+        let ix0 = x;
         x += iw + k.radical_kern_after * s;
         x = x.max(0.0);
+        // The degree overlaps the sign horizontally; keep it clear of the sign's hook,
+        // which is taller in some fonts than the raise from the MATH table allows for.
+        if let Some(hook) = ink_top_between(&g, ix0 - x, ix0 + iw - x) {
+            raise = raise.max(hook + 0.06 * s + ib.d);
+        }
+        out.h = out.h.max(raise + ib.h);
+        out.push_box(ib, ix0, raise);
     }
     let gw = g.w;
     out.push_box(g, x, 0.0);
@@ -1147,6 +1170,25 @@ fn radical(index: Option<&Node>, body: &Node, ctx: &Ctx) -> R<MBox> {
     out.push_box(b, x, 0.0);
     out.w = x + bw;
     Ok(out)
+}
+
+/// Highest point of the glyph ink of `b` between `x0` and `x1`, if any ink is there.
+fn ink_top_between(b: &MBox, x0: f64, x1: f64) -> Option<f64> {
+    let f = font(FontId::Math);
+    let mut top: Option<f64> = None;
+    for it in &b.items {
+        if let ItemKind::Glyph { gid, size } = it.kind {
+            for sub in &f.outline(gid).subs {
+                for q in sub.flatten(8) {
+                    let (x, y) = (it.x + q.x * size, it.y + q.y * size);
+                    if x >= x0 && x <= x1 {
+                        top = Some(top.map_or(y, |t: f64| t.max(y)));
+                    }
+                }
+            }
+        }
+    }
+    top
 }
 
 /// Height and depth of a box's glyph ink (for single glyphs and assemblies).
@@ -1197,13 +1239,12 @@ fn accent(c: char, stretchy: bool, body: &Node, ctx: &Ctx) -> R<MBox> {
     let accent_attach = a.accent_x.unwrap_or((ax0 + ax1) / 2.0);
     let base_attach = if b.is_char { b.accent_x.unwrap_or(b.w / 2.0) } else { b.w / 2.0 };
     let raise = (b.h - k.accent_base_height * s).max(0.0);
-    // keep a small gap between base and accent for tall bases
-    let ay = raise;
+    // keep a small gap between base and accent
+    let ay = raise.max(b.h + ACCENT_GAP_MIN * s - ay0);
     let dx = base_attach - accent_attach;
     a.shift(dx, ay);
     let (_, _, _, top) = ink_bounds(&a);
     let mut out = MBox { w: b.w, h: b.h.max(top), d: b.d, ..MBox::empty() };
-    let _ = ay0;
     out.ic = b.ic;
     out.items.extend(a.items);
     let bic = b.ic;

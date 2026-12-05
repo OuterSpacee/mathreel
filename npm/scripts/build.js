@@ -15,7 +15,7 @@ fs.copyFileSync(path.join(root, "NOTICE"), path.join(__dirname, "..", "NOTICE"))
 // the module embeds the fonts, so their licences travel with it
 const fontsOut = path.join(__dirname, "..", "fonts");
 fs.mkdirSync(fontsOut, { recursive: true });
-for (const f of ["README.md", "GUST-FONT-LICENSE.txt", "LPPL-1.3c.txt", "OFL-Inter.txt"]) {
+for (const f of ["README.md", "OFL-STIX-Two-Math.txt", "OFL-Inter.txt"]) {
   fs.copyFileSync(path.join(root, "crates", "mathreel", "fonts", f), path.join(fontsOut, f));
 }
 console.log("copied mathreel.wasm (" + fs.statSync(wasm).size + " bytes), LICENSE and the font licences");

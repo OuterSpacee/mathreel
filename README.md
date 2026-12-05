@@ -36,11 +36,11 @@ Each GIF above is the unedited output of `mathreel render examples/<name>.reel -
 
 | | |
 |---|---|
-| Native binary | 1.41 MB |
-| WebAssembly module | 1.09 MB, 507 KB gzipped |
+| Native binary | 1.35 MB |
+| WebAssembly module | 1.03 MB, 491 KB gzipped |
 | `mathreel spec` (the whole language) | 595 tokens (cl100k_base) |
-| 360p GIF of an example (median of the 10) | 0.78 s |
-| 1080p frames, PNG encoded | 84 per second |
+| 360p GIF of an example (median of the 10) | 0.71 s |
+| 1080p frames, PNG encoded | 90 per second |
 
 Measured on an Intel Core i9-10900K with Windows 11; reproduce with
 `python bench/bench.py` after a release build ([more measurements](#more-measurements)).
@@ -87,7 +87,7 @@ in `play(...)` or `par { }` blocks, with easing, delays and staggering. The
   linear and radial gradients, opacity, z-order, a 2D camera. Dark and light themes;
   16:9, 1:1 and 9:16 frames.
 * **Math typesetting**: a TeX subset laid out with the TeX rules and the OpenType MATH
-  table of Latin Modern Math: fractions, scripts, roots, big operators with limits,
+  table of STIX Two Math: fractions, scripts, roots, big operators with limits,
   growing delimiters, matrices, `cases`, aligned equations, arrays with rules, accents,
   braces, colour. Unknown commands are errors that name the command and its position.
 * **Animation**: create, write, fade, grow, move, rotate, scale, recolor, indicate,
@@ -173,15 +173,15 @@ process start; they move by tens of percent on a busy machine). The full table i
 
 | | |
 |---|---|
-| Native binary | 1.41 MB (1,482,752 bytes) |
-| WebAssembly module | 1.09 MB (507 KB gzipped) |
-| Embedded fonts (part of both) | 300 KB |
+| Native binary | 1.35 MB (1,419,264 bytes) |
+| WebAssembly module | 1.03 MB (491 KB gzipped) |
+| Embedded fonts (part of both) | 236 KB |
 | `mathreel spec` | 595 tokens (cl100k_base), 598 (o200k_base) |
-| Compile a scene (`check`, including process start) | 7 to 14 ms |
-| Render the 10 examples to 360p GIF | 0.53 to 1.11 s each (1.08 to 3.25 s on one thread) |
-| GIF sizes of the examples | 125 KB to 1.15 MB |
-| 1080p frames, PNG encoded (`derivative`, 358 frames) | 4.25 s, 84 frames per second |
-| 1080p MP4 through ffmpeg (same scene) | 5.25 s |
+| Compile a scene (`check`, including process start) | 8 to 17 ms |
+| Render the 10 examples to 360p GIF | 0.53 to 0.90 s each (1.11 to 3.56 s on one thread) |
+| GIF sizes of the examples | 127 KB to 1.12 MB |
+| 1080p frames, PNG encoded (`derivative`, 358 frames) | 3.95 s, 90 frames per second |
+| 1080p MP4 through ffmpeg (same scene) | 7.08 s |
 | Same bytes on every run, and native = WebAssembly | yes |
 
 ## What it does not do yet
@@ -201,10 +201,10 @@ process start; they move by tens of percent on a busy machine). The full table i
 
 ## Fonts
 
-The binary embeds subsets of Latin Modern Math (GUST Font License, which is the LaTeX
-Project Public License 1.3c plus a request to rename modified versions, so the subset is
-called "Reel Math") and Inter Regular and SemiBold (SIL Open Font License 1.1). Details
-and the full licence texts, including LPPL 1.3c, are in
+The binary embeds subsets of STIX Two Math and of Inter Regular and SemiBold, all under the
+SIL Open Font License 1.1. The math subset is renamed "Reel Math": under the OFL a
+modified font may not use the original's Reserved Font Name, and "STIX" is a trademark.
+Details and the full licence texts are in
 [crates/mathreel/fonts](crates/mathreel/fonts/README.md).
 
 ## Repository

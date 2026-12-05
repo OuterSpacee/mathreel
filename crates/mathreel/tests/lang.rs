@@ -35,6 +35,51 @@ fn every_example_compiles_and_lints_clean() {
 }
 
 #[test]
+fn every_glyph_the_examples_draw_is_in_the_math_font() {
+    use mathreel::font::{font, FontId};
+    use mathreel::tex::{layout, parse};
+    let math = font(FontId::Math);
+    let math_key = (FontId::Math as u64 + 1) << 32;
+    // A glyph is missing if the font has no glyph for the character, maps it to .notdef
+    // (drawn as a box) or has a glyph without an outline (drawn as nothing).
+    let check = |what: &str, src: &str| {
+        for display in [true, false] {
+            let nodes = parse::parse(src).unwrap_or_else(|e| panic!("{what}: {src:?}: {e}"));
+            let lay = layout::layout(&nodes, display).unwrap_or_else(|e| panic!("{what}: {src:?}: {e}"));
+            for it in &lay.items {
+                if let layout::ItemKind::Glyph { gid, .. } = it.kind {
+                    assert!(gid != 0 && !math.outline(gid).is_empty(), "{what}: glyph {gid} of {src:?} has no outline in the math font");
+                }
+            }
+        }
+    };
+    // number() redraws its value every frame, so check every character it can print
+    check("number()", "-0123456789.");
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples");
+    for entry in std::fs::read_dir(&dir).unwrap() {
+        let path = entry.unwrap().path();
+        if path.extension().and_then(|e| e.to_str()) != Some("reel") {
+            continue;
+        }
+        let name = path.file_name().unwrap().to_string_lossy().to_string();
+        let scene = compile(&std::fs::read_to_string(&path).unwrap(), &opts()).unwrap();
+        for (id, obj) in scene.objects.iter().enumerate() {
+            if let (Some(src), "tex" | "number") = (&obj.text, obj.kind.as_str()) {
+                check(&name, src);
+            }
+            // labels drawn by axes, braces and other objects
+            for k in 0..=4 {
+                for part in scene.parts_at(id, scene.duration * k as f64 / 4.0) {
+                    if part.key & !0xffff_ffff == math_key {
+                        assert!(part.key & 0xffff_ffff != 0, "{name}: object '{}' draws .notdef", obj.name);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn unknown_function_names_it_with_position_and_suggestion() {
     let e = err("c = circle(1)\nshow(c)\nplay(fadein(c))");
     assert_eq!((e.line, e.col), (3, 6));

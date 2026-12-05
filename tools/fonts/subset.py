@@ -8,13 +8,15 @@ Usage (from the repository root):
 
 Source fonts are downloaded into tools/fonts/src/ (gitignored) if missing:
 
-  * Latin Modern Math (GUST Font License)
-      https://mirrors.ctan.org/fonts/lm-math/opentype/latinmodern-math.otf
+  * STIX Two Math 2.13 b171 (SIL Open Font License 1.1), from the font project's
+    repository at the release tag
+      https://github.com/stipub/stixfonts/tree/v2.13b171/fonts/static_otf
   * Inter 4.1 Regular and SemiBold (SIL Open Font License 1.1)
       https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
 
-Outputs go to crates/mathreel/fonts/. The math subset is renamed, as the GUST
-Font License requests for derived works.
+Outputs go to crates/mathreel/fonts/. The math subset is a Modified Version under the
+OFL, so it gets its own name ("Reel Math"); it does not use the font's Reserved Font
+Name ("TM Math") or the STIX trademark as its name.
 """
 
 import io
@@ -30,16 +32,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SRC = os.path.join(ROOT, "tools", "fonts", "src")
 OUT = os.path.join(ROOT, "crates", "mathreel", "fonts")
 
-LM_URL = "https://mirrors.ctan.org/fonts/lm-math/opentype/latinmodern-math.otf"
+STIX_URL = "https://raw.githubusercontent.com/stipub/stixfonts/v2.13b171/fonts/static_otf/STIXTwoMath-Regular.otf"
 INTER_URL = "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip"
 
 
 def fetch():
     os.makedirs(SRC, exist_ok=True)
-    lm = os.path.join(SRC, "latinmodern-math.otf")
-    if not os.path.exists(lm):
-        print("downloading", LM_URL)
-        urllib.request.urlretrieve(LM_URL, lm)
+    stix = os.path.join(SRC, "STIXTwoMath-Regular.otf")
+    if not os.path.exists(stix):
+        print("downloading", STIX_URL)
+        urllib.request.urlretrieve(STIX_URL, stix)
     reg = os.path.join(SRC, "Inter-Regular.ttf")
     if not os.path.exists(reg):
         print("downloading", INTER_URL)
@@ -89,12 +91,12 @@ SANS_CODEPOINTS = ranges(
 )
 
 
-def run_subset(src, dst, codepoints, features, rename=None):
+def run_subset(src, dst, codepoints, features, rename=None, name_ids=(0, 1, 2, 3, 4, 5, 6)):
     font = TTFont(src)
     opts = subset.Options()
     opts.layout_features = features
     opts.hinting = False
-    opts.name_IDs = [0, 1, 2, 3, 4, 5, 6]
+    opts.name_IDs = list(name_ids)
     opts.name_languages = [0x409]
     opts.notdef_outline = True
     opts.glyph_names = False
@@ -121,11 +123,13 @@ def main():
     fetch()
     os.makedirs(OUT, exist_ok=True)
     run_subset(
-        os.path.join(SRC, "latinmodern-math.otf"),
+        os.path.join(SRC, "STIXTwoMath-Regular.otf"),
         os.path.join(OUT, "math.otf"),
         MATH_CODEPOINTS,
         [],
-        rename=("Reel Math", "(subset of Latin Modern Math 1.959)"),
+        rename=("Reel Math", "(subset of STIX Two Math 2.13 b171)"),
+        # keep the copyright notice and the licence description and URL (13, 14)
+        name_ids=(0, 1, 2, 3, 4, 5, 6, 13, 14),
     )
     for weight in ("Regular", "SemiBold"):
         run_subset(

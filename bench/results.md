@@ -8,19 +8,19 @@ Rendering uses every core by default; the one-thread column sets `MATHREEL_THREA
 
 | | |
 |---|---|
-| Native binary | 1.41 MB |
-| WebAssembly module | 1.09 MB, 507 KB gzipped |
+| Native binary | 1.35 MB |
+| WebAssembly module | 1.03 MB, 491 KB gzipped |
 | `mathreel spec` | 595 tokens (cl100k_base) |
-| 360p GIF of an example (median of the 10) | 0.78 s |
-| 1080p frames, PNG encoded | 84 per second |
+| 360p GIF of an example (median of the 10) | 0.71 s |
+| 1080p frames, PNG encoded | 90 per second |
 
 ## Sizes
 
 | Artifact | Size |
 |---|---|
-| Native binary (`target/release/mathreel`) | 1.41 MB (1,482,752 bytes) |
-| WebAssembly module | 1.09 MB (1,145,208 bytes), 507 KB gzipped |
-| Embedded font subsets (included above) | 300 KB |
+| Native binary (`target/release/mathreel`) | 1.35 MB (1,419,264 bytes) |
+| WebAssembly module | 1.03 MB (1,081,921 bytes), 491 KB gzipped |
+| Embedded font subsets (included above) | 236 KB |
 
 ## `mathreel spec`
 
@@ -32,19 +32,19 @@ GIF at 360p (640x360, 30 fps). `check` compiles the script and plans the timelin
 
 | Example | Length | Frames | check | GIF render | GIF render, 1 thread | GIF size | one 1080p PNG frame |
 |---|---|---|---|---|---|---|---|
-| binary_search | 11.8 s | 356 | 10 ms | 0.96 s | 2.26 s | 207 KB | 131 ms |
-| bubble_sort | 13.7 s | 411 | 14 ms | 0.86 s | 1.70 s | 424 KB | 92 ms |
-| derivative | 11.9 s | 358 | 8 ms | 0.78 s | 1.66 s | 340 KB | 143 ms |
-| fourier | 12.3 s | 370 | 12 ms | 0.77 s | 3.25 s | 213 KB | 130 ms |
-| matrix | 13.6 s | 410 | 9 ms | 1.00 s | 2.07 s | 1.15 MB | 121 ms |
-| neural_network | 12.9 s | 389 | 10 ms | 0.78 s | 1.82 s | 298 KB | 146 ms |
-| pythagoras | 12.7 s | 383 | 9 ms | 0.70 s | 1.74 s | 125 KB | 102 ms |
-| quadratic | 22.7 s | 683 | 10 ms | 1.11 s | 2.29 s | 728 KB | 87 ms |
-| riemann | 12.6 s | 379 | 7 ms | 0.62 s | 1.42 s | 327 KB | 114 ms |
-| unit_circle | 10.3 s | 310 | 7 ms | 0.53 s | 1.08 s | 272 KB | 98 ms |
+| binary_search | 11.8 s | 356 | 9 ms | 0.57 s | 2.19 s | 210 KB | 95 ms |
+| bubble_sort | 13.7 s | 411 | 8 ms | 0.74 s | 1.85 s | 418 KB | 133 ms |
+| derivative | 11.9 s | 358 | 13 ms | 0.77 s | 1.85 s | 347 KB | 134 ms |
+| fourier | 12.3 s | 370 | 11 ms | 0.68 s | 3.56 s | 213 KB | 134 ms |
+| matrix | 13.6 s | 410 | 9 ms | 0.90 s | 2.50 s | 1.12 MB | 144 ms |
+| neural_network | 12.9 s | 389 | 17 ms | 0.74 s | 2.06 s | 300 KB | 149 ms |
+| pythagoras | 12.7 s | 383 | 8 ms | 0.56 s | 1.32 s | 127 KB | 98 ms |
+| quadratic | 22.7 s | 683 | 8 ms | 0.82 s | 2.06 s | 752 KB | 93 ms |
+| riemann | 12.6 s | 379 | 9 ms | 0.63 s | 1.53 s | 326 KB | 150 ms |
+| unit_circle | 10.3 s | 310 | 8 ms | 0.53 s | 1.11 s | 274 KB | 98 ms |
 
-Full-HD frames: 358 PNG frames of `derivative` at 1920x1080 in 4.25 s (84.2 frames per second, including PNG encoding).
-MP4 through ffmpeg: `derivative` at 1920x1080, 358 frames, 5.25 s, 451 KB.
+Full-HD frames: 358 PNG frames of `derivative` at 1920x1080 in 3.95 s (90.5 frames per second, including PNG encoding).
+MP4 through ffmpeg: `derivative` at 1920x1080, 358 frames, 7.08 s, 448 KB.
 
 ## Determinism
 
