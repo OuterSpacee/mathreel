@@ -1,8 +1,8 @@
 {
   "name": "mathreel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Math explainer animations from a short script: TeX math, plots, morphs. GIF, APNG, PNG, SVG, HTML and MP4 output. No Python, LaTeX or Cairo.",
-  "license": "Apache-2.0",
+  "license": "(Apache-2.0 AND OFL-1.1)",
   "author": "OuterSpacee",
   "repository": {
     "type": "git",

@@ -87,7 +87,7 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "mathreel"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "gif",
  "libm",
@@ -99,14 +99,14 @@ dependencies = [
 
 [[package]]
 name = "mathreel-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "mathreel",
 ]
 
 [[package]]
 name = "mathreel-wasm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "mathreel",
 ]

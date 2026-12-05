@@ -223,5 +223,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) to build and test.
 
 ## Licence
 
-Apache-2.0. See [LICENSE](LICENSE). Copies you pass on, changed or not, keep the [NOTICE](NOTICE) file,
+Apache-2.0 for the code, see [LICENSE](LICENSE); the embedded fonts are under the SIL Open Font License 1.1 (above). Copies you pass on, changed or not, keep the [NOTICE](NOTICE) file,
 which names the author and the two embedded fonts.

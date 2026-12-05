@@ -3,9 +3,9 @@ resolver = "2"
 members = ["crates/mathreel", "crates/mathreel-cli", "crates/mathreel-wasm"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
-license = "Apache-2.0"
+license = "Apache-2.0 AND OFL-1.1"
 repository = "https://github.com/OuterSpacee/mathreel"
 rust-version = "1.82"
 
