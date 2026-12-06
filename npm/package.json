@@ -8,7 +8,7 @@
     "type": "git",
     "url": "git+https://github.com/OuterSpacee/mathreel.git"
   },
-  "homepage": "https://github.com/OuterSpacee/mathreel#readme",
+  "homepage": "https://synvor.com/open-source/mathreel",
   "keywords": ["math", "animation", "manim", "tex", "latex", "gif", "mcp", "explainer", "wasm"],
   "type": "commonjs",
   "main": "lib/index.js",

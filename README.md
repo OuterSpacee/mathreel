@@ -7,6 +7,8 @@ FFmpeg if you have it). It is written for AI agents as much as for people: the w
 language fits in a 600-token spec, errors point at a line and column with a fix, and
 agents can check their work with `lint`, `inspect` and contact-sheet previews.
 
+Documentation: [synvor.com/open-source/mathreel](https://synvor.com/open-source/mathreel)
+
 <table>
 <tr>
 <td><img src="docs/gifs/pythagoras.gif" alt="Pythagorean theorem"><br><sub><a href="examples/pythagoras.reel">pythagoras.reel</a></sub></td>
