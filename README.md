@@ -1,13 +1,33 @@
-# mathreel
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/wordmark-on-dark.svg">
+    <img src="docs/brand/wordmark-on-light.svg" alt="mathreel" height="52">
+  </picture>
+</h1>
 
-Math explainer animations from a short script. One small binary turns a scene file
-into a GIF, APNG, PNG frames, an animated SVG or HTML player, or an MP4, with TeX-style
-math typesetting built in. No Python, LaTeX, Cairo or FFmpeg needed (MP4 output uses
-FFmpeg if you have it). It is written for AI agents as much as for people: the whole
-language fits in a 600-token spec, errors point at a line and column with a fix, and
-agents can check their work with `lint`, `inspect` and contact-sheet previews.
+<p align="center"><b>Math animations from a short script</b></p>
 
-Documentation: [synvor.com/open-source/mathreel](https://synvor.com/open-source/mathreel)
+<p align="center">
+  <a href="https://www.npmjs.com/package/mathreel"><img src="https://img.shields.io/npm/v/mathreel?label=npm&color=F9D65C" alt="npm version"></a>
+  <a href="https://crates.io/crates/mathreel-cli"><img src="https://img.shields.io/crates/v/mathreel-cli?label=crates.io&color=F9D65C" alt="crates.io version"></a>
+  <a href="https://github.com/OuterSpacee/mathreel/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/OuterSpacee/mathreel/ci.yml?branch=main&label=CI" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-8b949e" alt="Licence: Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://synvor.com/open-source/mathreel">Documentation</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#for-agents">For agents</a> ·
+  <a href="#a-scene">A scene</a> ·
+  <a href="#measured">Measured</a>
+</p>
+
+One small binary turns a scene file into a GIF, APNG, PNG frames, an animated SVG or HTML
+player, or an MP4, with TeX-style math typesetting built in. No Python, LaTeX, Cairo or
+FFmpeg needed (MP4 output uses FFmpeg if you have it). It is written for AI agents as much
+as for people: the whole language fits in a 600-token spec, errors point at a line and
+column with a fix, and agents can check their work with `lint`, `inspect` and contact-sheet
+previews.
 
 <table>
 <tr>
